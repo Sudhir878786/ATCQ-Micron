@@ -1,0 +1,98 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0064)https://www.sgcarmart.com/carousel/featured_carousel_usedcar.php -->
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="robots" content="NOINDEX, NOFOLLOW">
+<meta name="ROBOTS" content="NOARCHIVE">
+<meta name="AUTHOR" content="sgCarMart">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<link type="text/css" rel="stylesheet" href="./carousel_rotate_fs.css">
+<link type="text/css" rel="stylesheet" href="./global(1).css">
+<script type="text/javascript">
+var maxstor = 4;
+var stor = Math.floor(Math.random()*maxstor);
+var timeout = 4000;
+function autorot() {
+	showNext();
+	timeout = setTimeout('autorot();', 4000);
+}
+
+function rotateDiv(stor){
+	var divs = document.getElementById('story-contentblank').getElementsByTagName('div');
+	var divs_nav = document.getElementById('nav').getElementsByTagName('img');
+
+	for (var i=0; i < divs.length; i++) {
+		var div = divs[i];
+		var div_nav = divs_nav[i];
+		
+		if ((div.id != '')) {
+			if(i != stor){
+				div.style.display = 'none';
+				div_nav.src = 'https://i.i-sgcm.com/used_cars/black_dot_8x8.png';
+			}
+			else{
+				div.style.display = 'block';
+				div_nav.src = 'https://i.i-sgcm.com/used_cars/white_dot_8x8.png';
+			}
+		}
+	}
+}
+
+function stoprot() {
+	clearTimeout(timeout);
+}
+function showNext(){
+	if(stor < maxstor)
+		stor++;
+	else
+		stor=0;
+	rotateDiv(stor);
+}
+function showStory(num){
+    lastShownStor = stor;
+	stor=num;
+	rotateDiv(stor);
+}
+</script>
+</head>
+<body>
+<div id="story" style="position:relative;">
+    <div id="story-contentblank">
+			
+				
+				<div class="story-content" align="center" id="story1" style="z-index: 10; font-weight: bold; display: none;">
+					<a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3710" target="_blank" style="height:135px;display:block;"><img src="./avw.php" border="0" width="180" height="121" style="padding-top:1px;" alt="The Largest Car No. Plate market in SG"></a>
+					<p style="text-align:center;padding:5px 5px 0;margin:0;"><a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3710" target="_blank">The Largest Car No. Plate market in SG</a></p>				</div>
+				
+				
+				
+				<div class="story-content" align="center" id="story2" style="z-index: 10; font-weight: bold; display: none;">
+					<a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3689" target="_blank" style="height:135px;display:block;"><img src="./avw(1).php" border="0" width="180" height="121" style="padding-top:1px;" alt="Zero Contact Drop-Off At Goodyear Partner Stores"></a>
+					<p style="text-align:center;padding:5px 5px 0;margin:0;"><a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3689" target="_blank">Zero Contact Drop-Off At Goodyear Partner Stores</a></p>				</div>
+				
+				
+				
+				<div class="story-content" align="center" id="story3" style="z-index: 10; font-weight: bold; display: none;">
+					<a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3694" target="_blank" style="height:135px;display:block;"><img src="./avw(2).php" border="0" width="180" height="121" style="padding-top:1px;" alt="For all your leasing and rental needs."></a>
+					<p style="text-align:center;padding:5px 5px 0;margin:0;"><a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3694" target="_blank">For all your leasing and rental needs.</a></p>				</div>
+				
+				
+				
+				<div class="story-content" align="center" id="story4" style="z-index: 10; font-weight: bold; display: none;">
+					<a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3687" target="_blank" style="height:135px;display:block;"><img src="./avw(3).php" border="0" width="180" height="121" style="padding-top:1px;" alt="Win $2,700 CapitaVouchers with Yokohama Tyres"></a>
+					<p style="text-align:center;padding:5px 5px 0;margin:0;"><a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3687" target="_blank">Win $2,700 CapitaVouchers with Yokohama Tyres</a></p>				</div>
+				
+				
+				
+				<div class="story-content" align="center" id="story5" style="z-index: 10; font-weight: bold; display: block;">
+					<a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3693" target="_blank" style="height:135px;display:block;"><img src="./avw(4).php" border="0" width="180" height="121" style="padding-top:1px;" alt="Reliable Service. Competitive Rates."></a>
+					<p style="text-align:center;padding:5px 5px 0;margin:0;"><a href="https://www.sgcarmart.com/phpads/www/delivery/ck.php?bannerid=3693" target="_blank">Reliable Service. Competitive Rates.</a></p>				</div>
+				
+			    
+    </div>
+        <div style="border:1px solid #BFBFBF;width:180px;height:135px;position:absolute;top:0;z-index:1;"><img src="./spacer.gif" width="1" height="1" alt="spacer"></div>
+    <div id="nav" style="position:absolute;bottom:35px;left:1px;background-color:#515151;width:180px;height:14px;;z-index:20;text-align:center;display:block;">
+        <span id="nav1" style="padding-left:2px;"><a href="javascript:showStory(0)" onclick="stoprot()"><img src="./black_dot_8x8.png" width="8" height="8" alt="Story 1" border="0"></a></span><a href="javascript:showStory(0)" onclick="stoprot()"><span id="nav1" style="padding-left:2px;"></span></a><a href="javascript:showStory(1)" onclick="stoprot()"><img src="./black_dot_8x8.png" width="8" height="8" alt="Story 2" border="0"><span id="nav1" style="padding-left:2px;"></span></a><a href="javascript:showStory(2)" onclick="stoprot()"><img src="./black_dot_8x8.png" width="8" height="8" alt="Story 3" border="0"><span id="nav1" style="padding-left:2px;"></span></a><a href="javascript:showStory(3)" onclick="stoprot()"><img src="./black_dot_8x8.png" width="8" height="8" alt="Story 4" border="0"><span id="nav1" style="padding-left:2px;"></span></a><a href="javascript:showStory(4)" onclick="stoprot()"><img src="./white_dot_8x8.png" width="8" height="8" alt="Story 5" border="0">    </a></div><a href="javascript:showStory(4)" onclick="stoprot()">
+    </a></div><a href="javascript:showStory(4)" onclick="stoprot()">
+<script type="text/javascript">javascript:autorot();</script>
+</a></body></html>

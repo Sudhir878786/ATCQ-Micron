@@ -1,0 +1,433 @@
+function checkSelected(){
+	checked_cars = document.getElementsByName('tick');
+	total_checked = 0;
+	for(i=0;i<checked_cars.length;i++){
+		if(checked_cars[i].checked)
+			total_checked++;
+	}
+	if(total_checked>15){
+		alert("You can only select up to 15 used cars to be compared.");
+		return false;
+	}
+	return true;
+}
+
+function resetform(type){
+	if(type!='expired'){
+		obj("pricerange").selectedIndex = 0;
+	}
+	obj("usedcar_search_mod").value = "";
+	obj("usedcar_search_mod").placeholder = "Car Make / Model";
+	obj("usedcar_search_mod").className = "searchbar_textform";
+	obj("deprerange").selectedIndex = 0;
+	obj("yearreg").selectedIndex = 0;
+	obj("vehicletype").selectedIndex = 0;
+}
+
+gAddLoadEvent(function() {
+	gCloselink();
+});
+
+function get_region_car_make(rg){
+	jQuery.get('includes/regioncarmake.php?MAK='+rg, function(data) {
+		jQuery('#regioncar').html(data);
+	});
+}
+
+function bigImg(thumbClass, imgClass, containerId) {
+	jQuery('#' + containerId + ' a').click(function(e) {
+		e.preventDefault();
+																			
+		if (curr == total)
+			curr = 1;
+		else
+			curr++;	
+
+		next = curr;
+		prev = curr;
+		
+		if (prev == 1)
+			prev = total;
+		else
+			prev = curr-1;				
+		
+		if (next == total) {
+			next = 1;	
+		} else {
+			next++;	
+		}
+		
+		jQuery('#prevBtn').attr('href', link_prefix + prev);
+		jQuery('#nextBtn').attr('href', link_prefix + next);			
+
+		jQuery('#' + containerId).find('img').attr('src', img_prefix + curr + "b.jpg");			
+		jQuery('#' + containerId).find('a').attr('href', link_prefix + next);
+		jQuery('#' + containerId).find('a').attr('rel', next);
+		
+		jQuery('.' + imgClass).removeClass(imgClass);
+
+		var children = jQuery('.' + thumbClass).parent().children();
+		children.each(function() {
+			if (jQuery(this).attr('rel') == curr)
+				jQuery(this).addClass(imgClass);
+		});
+	});
+}
+
+function btnActions(thumbClass, imgClass, containerId) {
+	
+	jQuery('#thumbnail_buttons a').click(function(e) {  
+		e.preventDefault();
+		jQuery('.' + imgClass).each(function() {
+			jQuery(this).removeClass(imgClass);
+		});
+		
+		var children = jQuery('.thumb').parent().children();						
+		if (jQuery(this).attr('id') == 'prevBtn') {
+			if (curr == 1)
+				curr = total;				
+			else
+				curr --;
+		} else if (jQuery(this).attr('id') == 'nextBtn') {
+			if (curr == total)
+				curr = 1;				
+			else
+				curr ++;	
+		}
+		
+		jQuery('#' + containerId).find('img').attr('src', img_prefix + curr + "b.jpg");	
+		children.each(function() {
+			if (jQuery(this).attr('rel') == curr) {
+				jQuery(this).addClass(imgClass);					
+			}
+		});
+		
+		if (prev == 1)
+			prev = total;
+		else
+			prev = curr-1;	
+		
+		if (next == total)
+			next = 1;
+		else
+			next = curr+1;	
+		
+		jQuery('#' + containerId).find('a').attr('href', link_prefix + next);
+		jQuery('#prevBtn').attr('href', link_prefix + prev);
+		jQuery('#nextBtn').attr('href', link_prefix + next);
+		original = img_prefix + curr + "b.jpg";	
+	});
+}
+
+function imgActions(thumbClass, imgClass, containerId) {
+	jQuery('.' + thumbClass).click(function(e) {
+		e.preventDefault();
+		
+		if(newcartimer!="" && e.button==0){
+        	window.clearInterval(newcartimer);
+		}
+		
+		jQuery('.' + imgClass).each(function() {
+			jQuery(this).removeClass(imgClass);
+		});
+		
+		jQuery(this).addClass(imgClass);
+		curr = jQuery(this).attr('rel');
+
+		if (next == total)
+			next = 1;
+		else
+			next = curr+1;
+			
+		if(curr=='map'){
+			imagelink = jQuery(this).attr('map');
+			jQuery('#' + containerId).find('img:first').attr('src', imagelink);
+			jQuery("#map_circle").css('visibility', 'visible');
+		}
+		else if(add_connect_tn && curr=='connect'){
+			jQuery('#' + containerId).find('img:first').attr('src', 'https://i.i-sgcm.com/connect/connect_300x225.jpg');
+			jQuery("#map_circle").css('visibility', 'hidden');
+		}
+		else if(containerId == 'gallery_photo_frame'){
+			jQuery('#' + containerId).find('img:first').attr('src', img_prefix + jQuery(this).attr('rel') + ".jpg");
+			jQuery("#map_circle").css('visibility', 'hidden');
+		}
+		else if (containerId == 'bigframe'){
+			jQuery('#' + containerId).find('img:first').attr('src', img_prefix + jQuery(this).attr('rel') + "b.jpg");
+			jQuery("#map_circle").css('visibility', 'hidden');
+		}
+		infoPhotoLoad();
+		jQuery('#' + containerId).find('a').attr('href', jQuery(this).attr('href'));
+		jQuery('#gallery_photo_frame').attr('class', frameborder);
+
+		original = img_prefix + jQuery(this).attr('rel') + ".jpg";
+	});
+	
+	jQuery('.' + thumbClass).mouseover(function() {
+		jQuery(this).addClass('hover');
+	});
+	
+	jQuery('.' + thumbClass).mouseout(function() {
+		jQuery(this).removeClass('hover');
+	});	
+}
+
+function emailCheck(form){
+	var name = form.Name.value;
+	var email = form.Email.value;
+	var contact = form.Contact.value;
+	var msg = form.Msg.value;
+	var str_arr = msg.split(' ');
+	var emailin = false;
+	for(var i=0;i<str_arr.length;i++){
+		if(isEmail(str_arr[i])){
+			emailin = true;
+			break;
+		}
+	}
+	
+	if(name.length==0){
+		alert('Please enter your name!');
+		jQuery('#buyer_name').focus();
+	} else if (email.length !=0 && isEmail(email)==false){
+		alert('Please fill in your email address correctly!');
+		jQuery('#buyer_email').focus();
+	} else if ( (contact.length<8) || isNaN(contact)) {
+		alert('Please enter a valid Contact No!');
+		jQuery('#buyer_contact').focus();			
+	} else if (msg.length == 0) {
+		alert('Please enter your message!');
+		jQuery('#buyer_message').focus();			
+	} else if(emailin){
+		alert('Please remove email address from the "message" field and key it into the "email" field.');
+		jQuery('#buyer_message').focus();
+	} else {
+		validCaptcha('enquiry_form');
+	}
+}
+
+function numbersDotOnly(myfield, e){
+	var key;
+	var keychar;
+	
+	if (window.event)
+	   key = window.event.keyCode;
+	else if (e)
+	   key = e.which;
+	else
+	   return true;
+	keychar = String.fromCharCode(key);
+	keychar = keychar.toLowerCase();
+	if ((key==null) || (key==0) || (key==8) || 
+		(key==9) || (key==13) || (key==27) )
+	   return true;
+	
+	else if ((("0123456789.").indexOf(keychar) > -1))
+	   return true;
+	else
+	   return false;
+}
+
+function infoPhotoLoad(){
+	jQuery("#carimage").load(function(){
+		jQuery(this).removeAttr("width");				  
+		if(jQuery(this).width()>944){
+			jQuery(this).attr("width","944");
+		}
+	});	
+}
+
+var newcartimer;
+var add_connect_tn = false;
+var frameborder = '';
+
+jQuery(document).ready(function() {
+	if (jQuery('#gallery').length != 0){
+		imgActions('thumb', 'image_active', 'gallery_photo_frame');
+			
+		totalRotate = jQuery(".thumb").size();
+
+		if(totalRotate>0){
+			var thumbArr = [];
+			jQuery(".thumb").each(function() { 
+				if(jQuery(this).hasClass('special')==false){
+					thumbArr.push(jQuery(this));
+				}
+				else {
+					totalRotate--;	
+				}
+			});
+			currentRotate = 0;
+			if(typeof thumbArr[currentRotate] !== 'undefined'){
+				thumbArr[currentRotate].trigger('click');
+				newcartimer = setInterval(function(){
+					currentRotate++;
+					currentRotate = currentRotate >= (add_connect_tn ? totalRotate-1 : totalRotate) ? 0 : currentRotate;
+					thumbArr[currentRotate].trigger('click');																	  
+				}, 3600);
+			}
+		}
+		rotateThumb = add_connect_tn?totalRotate-1:totalRotate;
+		if(rotateThumb==0){
+			jQuery('#gallery_photo_frame').find('a').attr('href', 'javascript:;');
+			jQuery('#gallery_photo_frame').find('img:first').attr('src', 'https://i.i-sgcm.com/used_cars/no_img_300x225.jpg');
+			jQuery('#gallery').find('li:first a').removeClass('image_active');
+			jQuery("#gallery_photo_frame").attr('class', '');
+			window.clearInterval(newcartimer);
+		}
+	}
+
+	if (jQuery('#thumbnails').length != 0)
+		imgActions('thumb', 'image_active', 'bigframe');
+	if (jQuery('#prevBtn').length != 0)
+		btnActions('thumb', 'image_active', 'bigframe', curr);
+	if (jQuery('#bigframe').length != 0)
+		bigImg('thumb', 'image_active', 'bigframe', curr);
+	jQuery("#gallery_photo_frame").mouseover(function(){
+		if(jQuery(this).find('img').first().attr('src')!='https://i.i-sgcm.com/connect/connect_300x225.jpg' && jQuery(this).find('img').first().attr('src').indexOf('streetdirectory')==-1) {
+			jQuery("#photo_enlarge_tag").css('visibility', 'visible');
+			jQuery(this).find('img').first().parent().attr('target','_top');
+		}
+		else {
+			
+			if(jQuery(this).find('img').first().attr('src').indexOf('streetdirectory')!=-1)
+				jQuery(this).find('img').first().parent().attr('target','_top');
+			else
+				jQuery(this).find('img').first().parent().attr('target','_blank');
+		}
+	}).mouseout(function(){
+		jQuery("#photo_enlarge_tag").css('visibility', 'hidden');
+	});
+});
+
+
+var current = 0;
+var starad_interval;
+
+function controlButton(key){
+	clearTimeout(starad_interval);
+	if(key=='stop') return;
+	if(key=='prev'){
+		jQuery("#starad-contentblank .starad-content:eq("+current+")").removeClass("show");
+		if(current == 0){
+			jQuery("#starad-contentblank .starad-content:eq("+(starads-1)+")").addClass("show");
+			current = starads-1;
+		}else{
+			jQuery("#starad-contentblank .starad-content:eq("+(current-1)+")").addClass("show");
+			current--;
+		}
+	}
+	else if(key=='next'){
+		var selected = jQuery("#starad-contentblank .starad-content:eq("+(starads-1)+")");
+		if(selected.hasClass("show")){
+			selected.removeClass("show");
+			jQuery("#starad-contentblank .starad-content:eq(0)").addClass("show");
+			current = 0;
+		}else{
+			jQuery("#starad-contentblank .starad-content:eq("+current+")").removeClass("show");
+			jQuery("#starad-contentblank .starad-content:eq("+(current+1)+")").addClass("show");
+			current++;
+		}
+	}
+}
+
+function Rotate(){
+	current++;
+	jQuery("#starad-contentblank .starad-content").removeClass("show");
+	jQuery("#starad-contentblank .starad-content:eq("+current+")").addClass("show");
+	starads = jQuery("#starad-contentblank .starad-content").length;
+	if(current>=starads-1){
+		current=-1;
+	}
+}
+
+jQuery(document).ready(function(){ 
+	clearInterval(starad_interval);
+	starad_interval=setInterval("Rotate();",4000);
+	jQuery("#roadtax_calculator_icon").colorbox({iframe:true, innerWidth:560, innerHeight:570});
+	jQuery("#roadtax_calculator").colorbox({iframe:true, innerWidth:560, innerHeight:570});
+	jQuery("#splittereffect").find('a').click(function() {
+		var this_id = this.id;
+		var new_id = this_id.replace("link","tab");
+		var arrow_id = this_id.replace("link","arrow");
+		var array = ["tctab","budgettab","ucbtab"];
+		for(var i=0;i<array.length;i++){
+			var id = array[i];
+			var link = id.replace("tab","link");
+			var arrow = id.replace("tab","arrow");
+			if(jQuery("#"+id).is(':visible') && id != new_id){
+				jQuery("#"+id).hide();
+			}
+			jQuery("#"+link).attr("class","tabunselected");
+			jQuery("#"+arrow).css("display","none");
+		}
+		jQuery("#"+new_id).show();
+		jQuery("#"+this_id).attr("class","tabselected");
+		jQuery("#"+arrow_id).css("display","block");
+		if(this_id=='ucblink'){
+			jQuery("#regioncar").height(jQuery("#regioncat").height()-5);
+		}
+	});
+	jQuery(".region").click(function(){
+		jQuery(".region").find("img").attr("src","https://i.i-sgcm.com/used_cars/small_tri_7x12.gif");
+		jQuery(this).find("img").attr("src","https://i.i-sgcm.com/all/red_rightarrow_7x12.jpg");
+		jQuery(".region").attr("class","region");
+		jQuery(this).attr("class","region makeselected");
+	});
+});
+
+
+function ucalertSelection(a){
+	if(a.id=='PR1'){
+		b = document.searchform.PR2;
+		v1 = parseInt(a.value);
+		v2 = parseInt(b.value);
+		if(v1>=v2){
+			ind = jQuery("#PR2 option[value='"+v1+"']").index()-1;
+			jQuery("#PR2 option")[ind].selected = true;
+		}
+	}
+	else if(a.id=='PR2'){
+		b = document.searchform.PR1;
+		v1 = parseInt(a.value);
+		v2 = parseInt(b.value);
+		if(v1<=v2){
+			ind = jQuery("#PR1 option[value='"+v1+"']").index()-1;
+			jQuery("#PR1 option")[ind].selected = true;
+		}
+	}
+	else if(a.id=='DP1'){
+		b = document.searchform.DP2;
+		v1 = parseInt(a.value);
+		v2 = parseInt(b.value);
+		if(v1>=v2){
+			ind = jQuery("#DP2 option[value='"+v1+"']").index()-1;
+			jQuery("#DP2 option")[ind].selected = true;
+		}
+	}
+	else if(a.id=='DP2'){
+		b = document.searchform.DP1;
+		v1 = parseInt(a.value);
+		v2 = parseInt(b.value);
+		if(v1<=v2){
+			ind = jQuery("#DP1 option[value='"+v1+"']").index()-1;
+			jQuery("#DP1 option")[ind].selected = true;
+		}
+	}
+	else if(a.id=='FR'){
+		b = document.searchform.TO;
+		v1 = parseInt(a.value);
+		v2 = parseInt(b.value);
+		if(v1>v2){
+			jQuery("#TO option[value='"+v1+"']").attr("selected", "selected");
+		}
+	}
+	else if(a.id=='TO'){
+		b = document.searchform.FR;
+		v1 = parseInt(a.value);
+		v2 = parseInt(b.value);
+		if(v1<v2){
+			jQuery("#FR option[value='"+v1+"']").attr("selected", "selected");
+		}
+	}
+}

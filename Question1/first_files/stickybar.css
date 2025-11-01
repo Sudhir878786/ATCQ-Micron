@@ -1,0 +1,82 @@
+/*Action & Share*/
+#shareside{width:71px;top:0;left:0;display:none;position:absolute;}
+#shareside .top{width:100%;height:2px;background:url(https://i.i-sgcm.com/all/actionsnshare/side/top.png) top left no-repeat;}
+#shareside .center{background:url(https://i.i-sgcm.com/all/actionsnshare/side/side.png) top left repeat-y;}
+#shareside .bottom{width:100%;height:3px;background:url(https://i.i-sgcm.com/all/actionsnshare/side/btm.png) top left no-repeat;}
+#shareside ul{margin:0;padding:0;}
+#shareside li{text-align:center;list-style-type:none;padding:6px 0 7px 0;border-bottom:1px solid #EFEFEF;}
+#shareside li.noborder{border:none;padding-bottom:3px;}
+#shareside .addthis_button_facebook_like{width:46px;display:block;margin:0 auto;}
+#shareside li.tweet a iframe{height:63px!important;}
+
+#actionsnshare{display:block; padding:0; margin:7px 25px 0 0; }
+#actionsnshare li{ display:block; float:left; list-style:none; height:24px; padding:0; margin:0 8px 0 0; }
+#actionsnshare li a{ color:#3f3f3f; text-decoration:none; font-weight:normal; display:block; line-height:24px; }
+#actionsnshare li a:hover{ text-decoration:underline; }
+#actionsnshare li a.submitreview{background: url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 0px -53px/24px no-repeat; padding-left: 30px;}
+#actionsnshare li a.contact_seller{background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 0px -71px/22px no-repeat; padding:0 0 0 29px;}
+#actionsnshare li a.actions{padding-left:38px; background:url(https://i.i-sgcm.com/all/actionsnshare/more.svg) 0px 4px no-repeat; background-size: 18px;}
+#actionsnshare li a.reporterror{background: url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) no-repeat scroll 0px -19px/20px transparent; padding-left: 26px;}
+#actionsnshare li a.editshop{ background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 0px 5px/20px no-repeat; padding-left:25px;}
+
+#actionsnshare li.splitter{ width:1px;height:16px;margin-top:4px;vertical-align:middle;	background:url(https://i.i-sgcm.com/used_cars/grey_dotted_long_1x87.jpg) center no-repeat; }
+#actionsnshare li a.share{ padding-left:25px; background:url(https://i.i-sgcm.com/all/actionsnshare/share.svg) 0px center no-repeat;background-size: 17px;}
+.act_share{ display:none; position:absolute; z-index:100; }
+.act_share .rowtwo_6_items, .act_share .rowtwo_6_items div { height:161px; }
+.act_share .rowtwo_5_items, .act_share .rowtwo_5_items div { height:134px; }
+.act_share .rowtwo_4_items, .act_share .rowtwo_4_items div { height:107px; }
+.act_share .rowtwo_3_items, .act_share .rowtwo_3_items div { height:80px; }
+.act_share .rowtwo_2_items, .act_share .rowtwo_2_items div{ height:53px; }
+.act_share .rowtwo_1_items, .act_share .rowtwo_1_items div{ height:26px; }
+.act_share .tm_directory, .act_share .mm_directory, .act_share .bm_directory,
+.act_share .tm, .act_share .mm, .act_share .bm { width:132px; float:left;}
+.act_share .rowtwo_share, .act_share .rowtwo_share div{ height:/*152*/122px; }
+.act_share .rowtwo_share a.addthis_button_facebook_like div{ height:25px; }
+.act_share .tm_share, .act_share .mm_share, .act_share .bm_share { width:88px; float:left;}
+.act_share .tl, .act_share .ml, .act_share .bl { width:2px; float:left;}
+.act_share .tr, .act_share .mr, .act_share .br { width:4px; float:left;}
+.act_share .rowone, .act_share .rowone div{ height:2px; }
+.act_share .rowone .tl{ background:url(https://i.i-sgcm.com/all/actionsnshare/box/topleft.png) no-repeat; }
+.act_share .rowone .tm{ background:url(https://i.i-sgcm.com/all/actionsnshare/box/topmiddle.png) repeat-x; }
+.act_share .rowone .tr{ background:url(https://i.i-sgcm.com/all/actionsnshare/box/topright.png) no-repeat; }
+.act_share .rowtwo .ml{ background:url(https://i.i-sgcm.com/all/actionsnshare/box/middleleft.png) repeat-y; }
+.act_share .rowtwo .mr{ background:url(https://i.i-sgcm.com/all/actionsnshare/box/middleright.png) repeat-y; }
+.act_share .rowthree, .act_share .rowthree div{ height:4px; }
+.act_share .rowthree .bl{ background:url(https://i.i-sgcm.com/all/actionsnshare/box/bottomleft.png) no-repeat; }
+.act_share .rowthree .bm{ background:url(https://i.i-sgcm.com/all/actionsnshare/box/bottommiddle.png) repeat-x; }
+.act_share .rowthree .br{ background:url(https://i.i-sgcm.com/all/actionsnshare/box/bottomright.png) no-repeat; }
+.act_share .actitems{ padding:0; margin:0; }
+.act_share .actitems li{height:26px; list-style:none; border-bottom:1px solid #E9E9E9; background-color:#F6F6F6; }
+.act_share .actitems li.last{ border:none; }
+.act_share .actitems li a{ line-height:26px; display:block; color:#4F4F4F; text-decoration:none; padding-left:31px; }
+.act_share .actitems li a:hover{ text-decoration:underline; }
+.act_share .actitems li.addtoalert a { background:url(https://i.i-sgcm.com/all/actionsnshare/alert_star.svg) 0px 6px/17px no-repeat; padding-left:25px; }
+.act_share .actitems li.print a { background: url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 6px -96px/18px no-repeat;}
+.act_share .actitems li.editshop a, .act_share .actitems li.takenote a{background: url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 7px 5px/18px no-repeat;}
+.act_share .actitems li.postanad a { background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 6px -162px/21px no-repeat;}
+.act_share .actitems li.submitreview a, .act_share .actitems li.postcomment a{ background: url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 7px -36px/18px no-repeat;}
+.act_share .actitems li.reporterror a{ background: url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 7px -16px/18px no-repeat;}
+.act_share .actitems li.contact_seller a{ background: url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 7px -58px/19px no-repeat;}
+.act_share .actitems li.advertiser_login a{ background: url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 7px -132px/20px no-repeat;}
+.act_share .mm_share .nopadding li a.addthis_button_facebook_like { width:35px; }
+.act_share .mm_share .nopadding li a.addthis_button_facebook_like span { min-height:21;min-width:86px; }
+.act_share .mm_share .nopadding li a.addthis_button_facebook, .act_share .mm_share .nopadding li a.addthis_email { width:52px;}
+.act_share .mm_share .nopadding li { padding:5px 0; height:auto;}
+.act_share .mm_share .nopadding li a{ padding-left:10px; }
+.act_share .mm_share .nopadding li.like{ padding-bottom:0; }
+.act_share .mm_share .nopadding li.tweet{height:21px;}
+
+.hide_g_plus {display:none!important;}
+#act_share_global .mm_share .nopadding li {width:88px; font-size:0; line-height:0;}
+
+#stickybar{height:27px;display:none;position:fixed;top:0px;z-index:1009;}
+#stickybar .menu_items{margin:0;padding:0;}
+#stickybar .menu_items li{font-weight:bold;background:none;border:none;float:left;list-style:none;}
+#stickybar .menu_items li.splitter{width:1px;height:16px;margin:5px 8px 0 8px;background-color:#BDBDBD;}
+#stickybar .menu_items li a{line-height:25px;display:block;color:#4F4F4F;padding-left:22px}
+#stickybar .menu_items li.submitreview a{background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 0px -47px/22px no-repeat; padding-left:30px; height:24px; margin-left: 5px;}
+#stickybar .menu_items li.contact_seller a{background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 0px -71px/22px no-repeat;padding:0 0 0 29px; height:24px;}
+#stickybar .menu_items li.post_ad a{background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 0px -171px/22px no-repeat; padding: 0 0 0 30px; height:24px;}
+#stickybar .menu_items li.advertiser_login a{background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) -3px -146px/22px  no-repeat; padding: 0 0 0 25px; height:24px;}
+#stickybar .l{line-height:30px;background:url(https://i.i-sgcm.com/all/stickybar_l_312x27.png) no-repeat;height:39px;padding:0 4px 0 7px;}
+#stickybar .r{background:url(https://i.i-sgcm.com/all/stickybar_r_8x27.png) no-repeat;width:8px;height:39px;}

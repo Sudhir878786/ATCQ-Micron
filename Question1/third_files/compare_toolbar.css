@@ -1,0 +1,280 @@
+#compare_toolbar .comparison_footer_lock {
+	position: fixed;
+	bottom: 0;
+	width: 961px;
+	z-index:1001;
+	display:block;
+}
+
+#compare_toolbar .csn_comparison_toolbar {
+	position: relative;
+}
+
+#compare_toolbar .compare_tab {
+	display: block;
+	position: absolute;
+	top: -31px;
+	left: 30px;
+	height: 14px;
+	padding: 8px 11px 12px 11px;
+	-moz-border-radius-topleft: 5px;
+    -moz-border-radius-topright: 5px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+	background:#787878;
+	z-index: 10;
+}
+
+#compare_toolbar a.compare_tab{
+	color: #fff;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+#compare_toolbar .compare_tab .togglebtn{
+	width:15px;
+	height:14px;
+	display:inline-block;
+	margin-left:4px;
+	background: url(https://i.i-sgcm.com/all/compare_bar_sprite.png) no-repeat -103px -388px;
+}
+
+#compare_toolbar .collapsed .compare_tab .togglebtn{
+	background:#787878 url(https://i.i-sgcm.com/all/compare_bar_sprite.png) no-repeat left -388px;
+}
+
+#compare_toolbar a.compare_tab:hover{
+	color: #FF9A00;
+	text-decoration: underline;
+}
+
+#compare_toolbar .comparison_list_items {
+	margin: 0 9px;
+	background:#7F7F7F;
+	-moz-border-radius-topleft: 6px;
+    -moz-border-radius-topright: 6px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+	width: 941px;
+	padding: 3px 3px 0;
+	overflow: hidden;
+	zoom: 1;
+	position:relative;
+}
+	
+#compare_toolbar .item_list {
+	position: relative;
+	background: #e9eaed;
+	float: left;
+	width: 819px;
+	height: 109px;
+	border-right: 1px solid #7b7b7b;
+}
+
+#compare_toolbar .item_list .panel_title {
+	margin:8px 36px 0;
+	float: left;
+	color:#000000;
+}
+
+#compare_toolbar .item_list .panel_title_right {
+	margin:8px 43px 0;
+	float:right;
+	color:#FF0000;
+	font-weight:bold;
+	font-size:11px;
+}
+
+#compare_toolbar .item_list .item_window{
+    margin: 0 33px;
+	position:relative;
+	overflow:hidden;
+	height:76px;
+	width: 752px;
+}
+            
+#compare_toolbar .item_list .item_window .slider{
+	top:8px;
+}
+            
+#compare_toolbar .item_list ul{
+	list-style-type:none;
+	margin:0;
+	padding:0;
+	float:left;
+}
+			
+#compare_toolbar .item_list ul li{
+	float: left;
+	width: 164px;
+	padding: 10px 5px 10px 10px;
+	margin-right: 7px;
+	border: 1px solid #e0e1e5;
+	background: #FFF;
+	-moz-border-radius: 5px;
+	border-radius: 5px;
+	position: relative;
+	-moz-box-shadow: 1px 1px 1px #d1d2d6;
+	-webkit-box-shadow: 1px 1px 1px #d1d2d6;
+	box-shadow: 1px 1px 1px #d1d2d6;
+	height:43px;
+}
+
+#compare_toolbar .item_list .placeholder_image {
+	float: left;
+	margin-right: 7px;
+	border: 1px solid #CCC;
+	background: url(https://i.i-sgcm.com/all/compare_bar_sprite.png) no-repeat 2px 3px;
+	width: 59px;
+	height: 41px;
+}
+				
+#compare_toolbar .item_list .placeholder_text {
+	float: left;
+	color: #989898;
+	font-size: 10px;
+	font-weight: bold;
+	width: 91px;
+}
+			
+#compare_toolbar .item_list .prev, .item_list .next {
+	background: url(https://i.i-sgcm.com/all/compare_bar_sprite.png) no-repeat;
+	position: absolute;
+	top: 53px;
+	width: 12px;
+	height: 21px;
+	text-indent: -9999px;
+}
+			
+#compare_toolbar .item_list .prev {
+	left: 8px;
+}
+
+#compare_toolbar .item_list a.prev {
+	background-position: -62px -227px;
+}
+
+#compare_toolbar .item_list a.prev:hover {
+	background-position: -32px -227px;
+}
+
+#compare_toolbar .item_list span.prev {
+	background-position: -1px -227px;
+}
+			
+#compare_toolbar .item_list .next {
+	right: 8px;
+}
+
+#compare_toolbar .item_list a.next {
+	background-position: -1px -266px;
+}
+
+#compare_toolbar .item_list a.next:hover {
+	background-position: -31px -266px;
+}
+
+#compare_toolbar .item_list span.next {
+	background-position: -62px -266px;
+}
+
+#compare_toolbar .item_list ul .vehicle{
+	border-color: #536175;
+}
+				
+#compare_toolbar .item_list ul .vehicle.remove {
+	border-color:#990000;
+}
+				
+#compare_toolbar .item_list .vehicle a {
+	display: block;
+	overflow: hidden;
+	zoom: 1;
+	text-decoration:none;
+	color:#000;
+}
+					
+#compare_toolbar .item_list .vehicle a:hover {
+	text-decoration:none;
+	color:#000;
+}
+					
+#compare_toolbar .vehicle .vehicle_thumb {
+	float: left;
+	border: 1px solid #c9d9e6;
+	padding: 2px;
+	margin-right: 7px;
+}
+						
+#compare_toolbar .vehicle .vehicle_thumb img {
+	width:55px;
+	height:37px;
+	border:0;
+}
+						
+#compare_toolbar .vehicle .vehicle_title {
+	float: left;
+	width: 95px;
+    font-size:10px;
+    overflow:hidden;
+}
+
+#compare_toolbar .vehicle .vehicle_title div{
+	height:29px;
+	overflow:hidden;
+}
+
+#compare_toolbar .vehicle .vehicle_title span{
+	color:#DE0807;
+}
+
+#compare_toolbar .vehicle .remove_item {
+	position: absolute;
+	display:block;
+	width: 16px;
+	height: 16px;
+	top: -8px;
+	right: -8px;
+	background: url(https://i.i-sgcm.com/all/compare_bar_sprite.png) no-repeat 0 -188px;
+	text-indent: -9999px;
+	cursor: pointer;
+}
+
+#compare_toolbar .vehicle .remove_item:hover {
+	background-position: 0 -168px; 
+}
+						
+#compare_toolbar .vehicle:hover .remove_item {
+	display: block;
+}
+					
+#compare_toolbar .user_interactions {
+	float: right;
+	background: #fff;
+	width: 121px;
+	height: 109px;
+	position: relative;
+}			
+					
+#compare_toolbar .user_interactions ul {
+	margin: 20px auto 0;
+	padding: 0;
+	list-style-type: none;
+	width:105px;
+}
+			
+#compare_toolbar .user_interactions ul li {
+	margin-bottom: 6px;
+}
+				
+#compare_toolbar .user_interactions ul .clear_all {
+	background: url(https://i.i-sgcm.com/all/compare_bar_sprite.png) no-repeat 0 -344px;
+	padding-left: 22px;
+	height: 16px;
+	margin-left:22px;
+}
+				
+#compare_toolbar .user_interactions ul .clear_all a {
+	color: #666;
+	font-size: 11px;
+}

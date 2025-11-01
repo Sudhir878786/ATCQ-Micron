@@ -1,0 +1,35 @@
+ATCQ Data Analytics Interview
+Please answer the following questions and attach any relevant scripts you have developed.
+Task: Python 
+Instructions:
+
+Develop a script using Python 3 to scrape data from the attached HTML webpages (found in the folder "Question1". The html files may take some time to load as these are offline).
+You may use any publicly available module that you find suitable.
+Output the scraped data as a dataframe.
+
+Task: Data Engineering 
+Instructions:
+In the folder "Question2," you will find two CSV files: NewData.csv and MasterDB.csv. Please follow these steps:
+Read both NewData.csv and MasterDB.csv.
+Check for new rows in NewData.csv and append them to MasterDB.csv if the Status is Available and both Price and COE columns have values (not N.A).
+For existing rows, update MasterDB.csv with any changes found in NewData.csv.
+If the Status in NewData.csv is Sold, remove those rows from MasterDB.csv.
+
+Task: Data Analytics 
+
+Instructions: Find the CSV in folder Question3 perform the following actions:
+Develop a script that can split Column ‘Car Name’ to get the following attributes
+Car Make
+Car Model Name
+COE End Date
+Build a statistical model for every car make
+Mean, Median, mode
++- 3 Sigma Value
+What kind of reporting/visualizations can you build to communicate to better understand the data
+Extra points if you can use any kind of analytics algorithm to gain insights about the data.
+
+Submission:
+We prefer that you submit your answer as a Jupyter notebook with all cells executed.
+Extra points for good software development practices.
+Extra points for creating solutions that can be generalized and scaled.
+Extra points for creative visualizations and well tested analytics solutions.

@@ -1,0 +1,201 @@
+/* global */
+.aligncenter{text-align:center}
+.greydashsplit{background:url(https://i.i-sgcm.com/all/horizontal_dot_4x1.gif) center center repeat-x;margin:0 3px;padding:0;height:1px;font-size:0;/* IE6 hack */}
+.font_green{color:#30840C;}
+#side .rightlabel,#main .rightlabel{padding:0 9px 0 0;line-height:28px;text-align:right;}
+#main table{line-height:18px;padding:0;}
+#main table td.label{width:90px;padding-left:10px;}
+#main table td.sellerlabel{width:105px;}
+#main table td.paymentlabel{padding-left:10px;}
+#main table td.qmark{width:18px;}
+.alt_bg{background:#EFF8FE;}
+.alt_bg_dealer{background:#FEF7EE;}
+/* side */
+#viewnotes{padding:0 0;}
+#viewnotes select{margin-left:5px;}
+#side div.viewmore{height:26px;line-height:24px;border:none!important;text-align:left!important;line-height:normal;border-top:2px solid #D7D7D7!important;padding:0 0 0 10px;}
+#side div.viewmore a{line-height:24px;}
+#watchlist{height:145px;padding:8px;overflow:auto;}
+#watchlist div.watchlist_cars_popup_div{width:1px;position:absolute;top:-8px;left:2px;z-index:1000;display:none;}
+#view_used_cars{margin:0 0 0 6px;padding:8px 0 5px 0;}
+#view_used_cars li{width:50px;height:38px;float:left;display:block;padding:0 3px 8px 3px;list-style-type:none;}
+#view_used_cars li a.viewed_cars_border{width:48px;height:36px;display:block;position:relative;border:1px solid #A9A9A9;}
+#view_used_cars li div.viewed_cars_popup_div{position:relative;top:12px;left:52px;z-index:1000;}
+/* main */
+#car_overview{width:100%;margin-top:5px;padding:5px;}
+#main .car_name{font-weight:bold;float:left;line-height:20px;background:url(https://i.i-sgcm.com/used_cars/arrow_8x14.gif) no-repeat center left;padding-left:10px;}
+#main .car_contact{text-align:right;font-color:#000;float:right;margin-right:10px;position:relative;display:inline;margin-top:8px;}
+#morecontactinfo_parent{display:inline-block;}
+#morecontactinfo_parent a{display:inline-block;width:16px;height:16px;line-height:35px;background:url(https://i.i-sgcm.com/used_cars/moresps.png) no-repeat;}
+#morecontactinfo_blank{width:137px;height:auto;position:absolute;visibility:hidden;}
+#morecontactinfo{width:137px;height:auto;position:relative;left:-115px;}
+#morecontactinfo .middle{width:119px;padding:5px 10px 5px 8px;text-align:left;background:url(https://i.i-sgcm.com/used_cars/morecontact_middle_137x1.png) repeat-y;}
+#morecontactinfo .middle ul{width:119px;height:auto;padding:0;margin:0;}
+#morecontactinfo .middle ul li{height:16px;padding:2px 0;margin:0;list-style:none;font-weight:bold;line-height:16px;}
+#morecontactinfo .middle ul li div.name{width:52px;height:16px;float:left;overflow:hidden;text-align:center;}
+#morecontactinfo .middle ul li div.contact{width:67px;height:16px;float:left;text-align:left;}
+#car_menu{margin:0 0 0 0;padding:0;position:relative;top:-5px;}
+#car_menu li{list-style-type:none;float:left;}
+#car_menu li a{text-align:center;height:25px;font-size:11px;color:#000000;text-decoration:none;font-weight:bold;line-height:25px;float:left;background:url(https://i.i-sgcm.com/all/submenu_btn_123x25.jpg) no-repeat left center;margin-right:5px;cursor:pointer;}
+#car_menu li a:hover,#car_menu li a.selected:hover,#car_menu li a.selected{background:url(https://i.i-sgcm.com/all/submenu_btn_hover_123x25.jpg) no-repeat left center;color:#FFFFFF;}
+#car_menu li a span{height:25px;width:85px;float:left;background:url(https://i.i-sgcm.com/all/submenu_btn_side_3x25.jpg) no-repeat right center;}
+#car_menu li a:hover span,#car_menu li a.selected:hover span,#car_menu li a.selected span{background:url(https://i.i-sgcm.com/all/submenu_btn_side_hover_3x25.jpg) no-repeat right center;}
+.premium_ad,.reconditioned_ad,.direct_ad,.auction_ad{width:85px;height:17px;float:right;margin:2px 0 0 0;}
+/*.premium_ad{background:url(https://i.i-sgcm.com/used_cars/premium_ad_85x17.png) no-repeat}*/
+/*.direct_ad{background:url(https://i.i-sgcm.com/used_cars/directowner_85x17.gif) no-repeat}*/
+/*.reconditioned_ad{background:url(https://i.i-sgcm.com/used_cars/reconditioned_85x17.gif) no-repeat}*/
+/*.auction_ad{background:url(https://i.i-sgcm.com/used_cars/auction_85x17.gif) no-repeat}*/
+#tools{margin:10px 0 0 0;list-style-type:none;padding:0;}
+#tools li{margin-right:10px;float:left;}
+#tools li a{display:block;line-height:21px;}
+#tools li.take_notes a{background:url(https://i.i-sgcm.com/used_cars/pencil_16x21.png) no-repeat center left;padding-left:18px;}
+#tools li.add_to_watchlist a{background:url(https://i.i-sgcm.com/used_cars/eye_19x10.png) no-repeat center left;padding-left:22px;}
+#tools li.print_this a{background:url(https://i.i-sgcm.com/used_cars/print_27x21.png) no-repeat center left;padding-left:26px;}
+#tools li.report_error a{background:url(https://i.i-sgcm.com/used_cars/report_18x17.png) no-repeat center left;padding-left:22px;}
+ul#tools li.email_this a{background:url(https://i.i-sgcm.com/used_cars/email_17x13.png) no-repeat center left;padding-left:22px;}
+#tools li.facebook a{background:url(https://i.i-sgcm.com/used_cars/facebook_16x16.png) no-repeat center left;padding-left:21px;}
+#tools li.postanad a{background:url(https://i.i-sgcm.com/used_cars/postad_19x18.gif) no-repeat center left;padding-left:22px;}
+.widebox{border-top:none;border-left:1px solid #BFBFBF;border-right:1px solid #BFBFBF;border-bottom:1px solid #BFBFBF;padding:1px;}
+.box_content{padding:8px;line-height:15px;}
+#main_left{width:625px;float:left;}
+#main_left .box{border:1px solid #BFBFBF;padding:1px;}
+#main_left .box_content{padding:8px;line-height:15px;}
+#main_left .rightlabel{padding:0 9px 0 0;line-height:28px;text-align:right;}
+#main_left .box_header{margin-top:11px;}
+#cartags a{color:#999999;text-decoration:none;}
+#cartags a:hover{text-decoration:underline;}
+#carevaluation{margin-top:10px;height:49px;background:url(https://i.i-sgcm.com/used_cars/stabg.jpg) repeat-x;}
+#carevaluation.noborder{border:none;}
+#carevaluation table{line-height:13px;}
+#carevaluation .logo{width:60px;height:35px;}
+#carevaluation .text{width:200px;margin-left:11px;}
+#upfrontpayment .ads{margin:0 auto;width:135px;float:left;margin-left:5px;margin-top:10px;}
+#carspecs table{margin-bottom:1px;}
+#carspecs .viewmore{padding:5px;border:none!important;margin:0;text-align:left!important;}
+#carspecs .viewmore a{background:url(https://i.i-sgcm.com/all/rightarrow_9x8.gif) no-repeat center left transparent;padding:0 0 0 15px;line-height:20px;}
+#carspecs .viewreviews{margin-left:80px;}
+#caritems ul{margin:0;padding:0;}
+#caritems ul li{list-style-type:none;float:left;margin:10px 0;padding-left:19px;width:182px;position:relative;}
+/*
+#main_left #caritems ul li img{width:70px}
+*/
+#caritems ul li .iteminfo{float:left;margin-left:5px;width:110px;line-height:15px;}
+#caritems ul li.clear{margin:0;}
+#caritems .no_items{padding:10px;}
+#caritems .no_items h1{font-size:11px;font-weight:bold;padding:0;margin:0 0 5px 0;display:inline-block;}
+#promoter{background:#EEFBFE;width:412px;margin:0 3px;}
+#promoter img{margin:10px;}
+#main_left .promoteritem{float:left;width:143px;margin:20px 30px;}
+#main .headerbg{background:#EFF8FE;width:724px;margin:0;}
+#main .headerbg_dealer{background:#FEF7EE;margin:0 3px;}
+#main .headerbg_expired{background:#FFF6F6;width:729px;margin:0 3px;}
+#main .headerbg .headertext,#main .headerbg_dealer .headertext{padding:5px 0 5px 10px;line-height:18px;}
+#newcars ul,#usedcarmodels ul{margin:0;padding:0 0 0 10px;}
+#newcars ul li,#usedcarmodels ul li{list-style-type:none;float:left;margin:10px 5px 10px 0;}
+#newcars ul li .iteminfo,#usedcarmodels ul li .iteminfo{float:left;margin-left:10px;width:115px;}
+#newcars ul li.clear,#usedcarmodels ul li.clear{margin:0;}
+#similarcars .headerbg{width:414px;}
+#similarcars .headerbg .headertext .viewall{margin-right:10px;}
+#otherusedcars{padding:10px;}
+#otherusedcars .iteminfo{padding:10px;float:left;}
+#main_right{width:302px;float:right;padding:0 0 0 10px;}
+#main_right .box{border-top:none;border-left:1px solid #BFBFBF;border-right:1px solid #BFBFBF;border-bottom:1px solid #BFBFBF;width:300px;}
+#main_right .box_content{padding:8px;line-height:15px;}
+div#staradheader{background:url(https://i.i-sgcm.com/used_cars/starad_93x32.png) no-repeat top left; background-size: cover; width: 75px; height: 25px; text-indent:-99999px;display:block;}
+.usedcar_gradeword{font-size:12px;color:red;font-weight:bold;}
+#sta ul{padding:0;margin:3px 0;}
+#sta ul li{list-style-type:none;margin:0;padding:0;}
+#gallery_holder .big_image{border:1px solid #A9A9A9;}
+#gallery_holder ul#gallery{margin:11px auto 0 auto;padding:0;width:284px;}
+#gallery_holder ul#gallery li{float:left;list-style-type:none;margin:0 0 9px 10px;width:88px;height:65px;vertical-align:middle;}
+#gallery_holder ul#gallery li a,#gallery_holder ul#gallery li a img{display:block;overflow:hidden;}
+#gallery_holder ul#gallery li a{border:1px solid #A9A9A9;width:86px;height:65px;display:block;}
+#gallery_holder ul#gallery li a img{width:86px;}
+#gallery_holder ul#gallery li a.image_active{border:2px solid #DE0807;width:84px;height:63px;}
+#gallery_holder ul#gallery li a.image_active img{margin-left:-1px;margin-top:-2px;}
+#gallery_holder ul#gallery a.hover{border:1px solid #DE0807;width:86px;}
+#gallery_holder #photo_enlarge_tag{visibility:hidden;}
+#gallery_holder #gallery_photo_frame{position:relative;width:300px;height:225px;}
+.gallery_photo_frame_redborder{border:solid 2px #FE0000;}
+.gallery_photo_frame_greyborder{border:solid 1px #A9A9A9;}
+#sellerinfo_enquirybox{width:100%;margin:0 auto 0 auto;}
+#sellerinfo_contactform{display:block;}
+#sellerinfo_contactform form .label{float:left;width:90px;margin:0 10px 6px 0;font-weight:bold;}
+#sellerinfo_contactform form .input{float:left;width:200px;margin:0 0 5px 0;}
+#sellerinfo_contactform input,textarea,select{border:1px solid #7F9DB9;padding:2px;}
+#sellerinfo_contactform form input{width:350px;height:18px;}
+#sellerinfo_contactform form textarea{width:350px;height:80px;}
+#sellerinfo_contactform form #buyer_submit{border:medium none;color:#FFFFFF;cursor:pointer;font-weight:bold;height:22px;text-decoration:none;width:54px;margin-top:5px;}
+#captcha_img{border:1px solid #AAAAAA;}
+#sellerinfo_contact form input.submit_buttondef{background:url(https://i.i-sgcm.com/all/submit_52x44.gif) no-repeat scroll 0 0 transparent;}
+#sellerinfo_contact form input.submit_buttonhover{background:url(https://i.i-sgcm.com/all/submit_52x44.gif) no-repeat scroll 0 -22px transparent;}
+#main_right .featured_dealer{background:transparent url(https://i.i-sgcm.com/used_cars/featured_dealer_129x20.gif) no-repeat scroll;width:129px;height:20px;float:left;margin:0 0 2px 0;}
+#sellerinfo_contact .tenderform{margin-top:5px;background:url(https://i.i-sgcm.com/all/rightarrow_9x8.gif) no-repeat center left transparent;padding-left:15px;}
+#sellerinfo_contact .tenderform a{line-height:20px;}
+#sellerinfo_contact .fax{padding:0 0 0 15px;}
+#main_right .dealer_banner{margin-bottom:10px;margin-top:10px;}
+#mapsec{border:1px solid #CDCDCD;width:298px;height:234px;padding:1px;}
+#mapsec .mapcontainer{height:193px;overflow:hidden;padding:1px 0;width:100%;}
+#mapsec .titlebg{background:url(https://i.i-sgcm.com/directory/maptitlebg_1x39.jpg) repeat-x scroll 0 0 transparent;height:39px;width:100%;}
+#mapsec .titlebg #mapinfo{padding:5px;}
+#quotz_banner{width:240px;height:20px;padding:5px 10px 5px 95px;line-height:20px;border:1px solid #CECECE;background:url(https://i.i-sgcm.com/used_cars/free_valuation_69x30.gif) 8px center no-repeat #F9F9F9;margin:15px auto 15px auto;}
+#usedcar_postdate{color:#999999;padding:2px 0;}
+#owener_useful_forms{position:relative;float:left;width:280px;padding-left:10px;}
+#owener_useful_forms ul{list-style:none;padding:0;margin:0;float:left;}
+#owener_useful_forms ul li{width:140px;display:inline-block;float:left;padding:5px 0;}
+p.usedcar_connect_arrow{padding-left:20px;line-height:14px;background:url(https://i.i-sgcm.com/all/rightarrow_9x8.gif) 8px 5px no-repeat;}
+div.usedcar_connect_arrow_bg{height:60px;margin-top:5px;margin-bottom:5px;}
+div.usedcar_connect_arrow_bg .left{width:225px;float:left;}
+div.usedcar_connect_arrow_bg .right{width:50px;float:left;}
+#flashads{height:54px;margin-top:10px;}
+#flashads .left{width:206px;height:54px;float:left;}
+#flashads .right{width:206px;height:54px;float:right;}
+#similarcars{padding-bottom:15px;}
+#similarnc{width:390px;}
+#similarnc ul{padding:0;margin:0 0 0 10px;list-style:none;width:390px;float:left;}
+#similarnc ul li{width:195px;float:left;margin-top:15px;}
+#similarnc ul li{width:195px;float:left;}
+#similarnc ul li .l{width:79px;float:left;}
+#similarnc ul li .r{width:110px;float:left;padding-right:6px;padding-top:3px;}
+#similarcarsna{width:208px;height:25px;padding:10px 0 0 60px;font-weight:bold;margin:0 auto;background:url(https://i.i-sgcm.com/all/na_47x35.gif) left center no-repeat;}
+#useinfoacts .actitems li a{line-height:26px;display:block;color:#3f3f3f;text-decoration:none;padding-left:22px;font-weight:normal;}
+#useinfoacts .actitems li a:hover{text-decoration:underline;}
+#actionsnshare li a.contact_seller{background:url(https://i.i-sgcm.com/all/stickybar_icons_16x96.gif) 2px -24px no-repeat;padding:0 0 0 21px;}
+#useinfoacts .actitems li.addtoalert a{background:url(https://i.i-sgcm.com/all/actionsnshare/alert_star.svg) 0px 6px/17px no-repeat; padding-left:25px;}
+#useinfoacts .actitems li.addedtoalert a{background:url(https://i.i-sgcm.com/all/actionsnshare/alert_star.svg) 0px -18px/17px no-repeat; padding-left:25px; color:#E40100;}
+#useinfoacts .actitems li.addshortlist a{background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) 0px -84px/20px no-repeat;padding-left:26px;}
+#useinfoacts .actitems li.takenote a{background:url(https://i.i-sgcm.com/all/actionsnshare/actions.png) -5px 1px no-repeat;padding-left:25px;}
+#useinfoacts .actitems li.reporterror a{background:url(https://i.i-sgcm.com/all/actionsnshare/actions.svg) no-repeat 0px -18px/20px transparent; padding-left:26px;}
+#actionsnshare li{display:block;float:left;list-style:none;height:24px;padding:0;margin:0 8px 0 0;font-weight:normal;}
+#actionsnshare li a.actions{padding-left:25px;}
+#actionsnshare li a.share{padding-left:42px;background:url(https://i.i-sgcm.com/all/actionsnshare/share_28x13.gif) 8px center no-repeat;}
+#actionsnshare .splitter{width:1px;height:16px;margin-top:4px;vertical-align:middle;background:url(https://i.i-sgcm.com/used_cars/grey_dotted_long_1x87.jpg) center no-repeat;}
+span.ratingstars{width:87px;height:14px;display:block;font-size:9px;}
+span.r10stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 0 no-repeat;}
+span.r20stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -14px no-repeat;}
+span.r30stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -29px no-repeat;}
+span.r40stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -43px no-repeat;}
+span.r50stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -57px no-repeat;}
+span.r0stars{width:90px;background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -71px no-repeat;}
+span.r15stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -85px no-repeat;}
+span.r25stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -99px no-repeat;}
+span.r35stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -114px no-repeat;}
+span.r45stars{background:url(https://i.i-sgcm.com/directory/ratingstars_87x142.gif) 0 -128px no-repeat;}
+.redthickborder{border:2px solid #DE0807!important;}
+#chart_div img{display:block;margin:0 auto;padding:105px 0;}
+.price_analysis:hover{border:1px solid #0c83d5!important;}
+.price_analysis_enable{border:2px solid #0c83d5!important;width:84px!important;height:63px!important;}
+#connect_uploadBtn{background-color:#2FA422;padding:6px 0;margin:0 3px;border-radius:2px;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;}
+#connect_uploadBtn:hover{background-color:#46BC2F;}
+#carInfo td{padding:13px 0 13px 10px;line-height:17px;}
+.row_title{width:120px;display:inline-flex;align-items:center;padding:13px 0 13px 10px;}
+.row_info{display:inline-block;padding-left:1px;}
+.row_title .qmark{padding-left:3px;}
+#upfrontpayment .paymentlabel{font-size:12px;}
+.twoRow_info{padding:0 0 3px;}
+tr.row_bg:nth-child(even){background-color:#F1F8FE;}
+.row_bg1:nth-child(odd){background-color:#F1F8FE;}
+.odd_row .eachInfo:nth-child(odd){background-color:#F1F8FE;}
+.even_row .eachInfo:nth-child(even){background-color:#F1F8FE;}
+.starad-box{border: 1px solid #d3d9d9;margin-bottom: 15px;}
+.starad-box .starad_box_content{padding: 10px;}

@@ -1,0 +1,72 @@
+jQuery(document).ready(function(){
+	window.scatterChartGenerator = {
+        stats: '',
+        init: function (dataResult,chartWidth,chartheight,pChartWidth,pChartheight) {
+            this.stats=dataResult;
+			var stat_obj = [];//[['Month', 'Price', {'type': 'string', 'role': 'style'},{'type':'string','role':'tooltip'}]];
+			var aid_obj = []
+			var datax = JSON.parse(this.stats);
+			for (i=0; i< datax.length; i++) {
+			   dat = [ new Date(datax[i][0]) , datax[i][1], datax[i][2], datax[i][3]]
+			   stat_obj.push(dat);
+			   aid_obj.push(datax[i][4]);
+			}
+			
+			google.charts.load('current', {'packages':['corechart']});
+			google.charts.setOnLoadCallback(drawChart);
+			function drawChart() {
+			var data = new google.visualization.DataTable();
+				data.addColumn('date', 'Month');
+				data.addColumn('number', 'Price');
+				data.addColumn({'type': 'string', 'role': 'style'});
+				data.addColumn({'type':'string','role':'tooltip'});
+			
+				data.addRows(stat_obj);
+				var options = {
+				  hAxis:{
+					  	title: 'Reg Date',
+						format: 'MMM-YY',
+						showTextEvery:2,
+						gridlines: { count: 10,color: '#E7E7E7' } 
+					},
+				  vAxis:{
+					  title: 'Price(SGD)',
+					  format : 'short',
+					  gridlines: { count: 5,color: '#E7E7E7' } 
+				  }, //minValue:0, maxValue:150,
+				  baselineColor: '#E7E7E7',
+				  legend:'none',
+				  'width':chartWidth,
+				  'height':chartheight,
+				  'chartArea':{'width':pChartWidth, 'height':pChartheight, left:60},
+				  colors: ['#EFB20C','#99000'],
+				  tooltip: {isHtml: true},
+				  backgroundColor: '#FAFAFA'
+				};
+				var chart = new google.visualization.ScatterChart(document.getElementById('chart_div'));
+				chart.draw(data, options);
+				
+				var clicks = 0;
+				function selectHandler() {
+					clicks++;
+					
+					var self = this;
+					var selectedID = '';
+					var selectedItem = chart.getSelection()[0];
+					
+				  	if (selectedItem) {
+						selectedID = aid_obj[selectedItem.row];
+					}
+					setTimeout(function() {
+		          if (clicks >= 2) {
+									//double click
+		              self.selectedToLink(selectedID);
+		          }
+		          clicks = 0;
+		      }, 250);
+				}
+				google.visualization.events.addListener(chart, 'select', selectHandler);    
+			}
+		}
+	};
+});

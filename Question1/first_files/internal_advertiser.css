@@ -1,0 +1,39 @@
+#adbanner {
+	width:970px;
+	height:90px;
+	background:url(https://i.i-sgcm.com/sgcm_banners/topad_bg_banner_970x90.jpg) no-repeat;
+	font-family:Arial, Helvetica, sans-serif;
+	text-align:left;
+	margin:0 auto;
+}
+
+#adbanner .adtitle{
+	font-size:24px;
+	font-weight:bold;
+	width:561px;
+	color:#0097e5;
+	padding:13px 0 0 200px;
+	text-align:left;
+}
+
+.adlink:link, .adlink:visited{
+	text-decoration:underline;
+	color:#0097e5;
+}
+
+.adlink:hover{
+	text-decoration:none;
+	color:#0097e5;
+}
+
+#adbanner .addescription{
+	line-height:20px;
+	font-size:17px;
+	padding-left: 202px;
+	width:760px;
+	text-align:left;
+}
+
+.padding10{
+	padding-top:10px;	
+}

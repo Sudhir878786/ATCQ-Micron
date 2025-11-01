@@ -1,0 +1,294 @@
+jQuery(document).ready(function(){
+	jQuery('.compare_tab').click(function(){
+			if(jQuery(".comparison_footer_lock").hasClass("collapsed")){
+				jQuery("#compare_bar").slideDown();
+				jQuery(".comparison_footer_lock").removeClass("collapsed");
+			}else{
+				jQuery("#compare_bar").slideUp();
+				jQuery(".comparison_footer_lock").addClass('collapsed');
+			}
+	});
+	jQuery('.checkbox_img').click(function(){
+		var numOfrecord = carSelect();
+		if(numOfrecord<8 || (numOfrecord==8 && (jQuery(this).css('background-position') == '0px -15px' || jQuery(this).css('background-position') == '0% -15px'))){
+			if(jQuery(this).text()!='Add to Compare')
+				document.getElementById(target+this.id).click();
+			else{
+				if(jQuery("#"+target+this.id).prop("checked")==false)
+					document.getElementById(target+this.id).click();
+				jQuery("#compare_bar").slideDown();
+				jQuery(".comparison_footer_lock").removeClass('collapsed');
+			}
+		}else{
+			jQuery("#compare_bar").slideDown(function(){jQuery(".comparison_footer_lock").removeClass("collapsed");alert('You have reached the maximum of 8 vehicles for comparison. Please remove one of your vehicles from the list.');});
+		}
+	});
+	jQuery('.remove_item').hover(
+		function(){
+			jQuery(this).parent().addClass('remove');
+		},
+		function(){
+			jQuery(this).parent().removeClass('remove');
+		}
+	);
+	jQuery('a.prev').click(function(){
+		var left = parseInt(jQuery('.slider').css('left'));
+		if(left+188==0){
+			jQuery('a.prev').css('display','none');
+		}
+		var numOfrecord = carSelect();
+		numOfrecord = numOfrecord<4?4:(numOfrecord==8?numOfrecord:numOfrecord+1);
+		var current = Math.abs(left)/188+4;
+		if(numOfrecord>=current){
+			jQuery('a.next').css('display','block');
+		}
+		jQuery('.slider:not(:animated)').animate({left:(left+188)+'px'});
+	});
+	jQuery('a.next').click(function(){
+		var left = parseInt(jQuery('.slider').css('left'));
+		if(left==0){
+			jQuery('a.prev').css('display','block');
+		}
+		var numOfrecord = carSelect();
+		numOfrecord = numOfrecord<4?4:(numOfrecord==8?numOfrecord:numOfrecord+1);
+		var current = Math.abs(left)/188+4;
+		if(numOfrecord-current==1 || numOfrecord==4){
+			jQuery('a.next').css('display','none');
+		}
+		jQuery('.slider:not(:animated)').animate({left:(left-188)+"px"})
+	});
+	jQuery('#compare_toolbar_compare').click(function(){
+		var numOfrecord = carSelect();
+		if(numOfrecord == 0){
+			alert('Please choose at least one!');
+			return false;
+		}
+		return true;
+	});
+	// different part
+	jQuery("[id^='"+target+"']").click(function(){
+		if(jQuery(this).parent().prev().css('background-position') == '0px 0px' || jQuery(this).parent().prev().css('background-position') == '0% 0%'){
+			jQuery(this).parent().prev().css('background-position','0px -15px');
+		}else{
+			jQuery(this).parent().prev().css('background-position','0px 0px');
+		}
+		
+	});
+	jQuery('label').click(function(e){
+		var id = jQuery(this).attr('for');
+		var numOfrecord = carSelect();
+		if(id!= null && id.indexOf(target)!=-1 && numOfrecord==8 && jQuery('#'+id).parent().prev().css('background-position') == '0px 0px'){
+			e.preventDefault();
+			alert('You have reached the maximum of 8 items for comparison. Please remove one of your cars from the list.');
+		}
+	});
+});
+
+function addToCookie(cookiename, value){
+	var str = jQuery.cookie(cookiename);
+	var new_str = str;
+	var arr = returnArray(cookiename);
+	var index = -1;
+	for(var i=0;i<arr.length;i++){
+		if(arr[i]==value.toString()){
+			index = i;
+			break;
+		}
+	}
+	var numOfrecord = carSelect();
+	if(index == -1 || numOfrecord>arr.length)
+		new_str = (str==null||str=='')?value:str+','+value;
+	jQuery.cookie(cookiename, new_str, { path: '/' });
+}
+
+function setCookie(str_1,str_2,str_3){
+	addToCookie(cookie_1, str_1);
+	addToCookie(cookie_3, str_3);
+	addToCookie(cookie_2, str_2);
+}
+
+function removeCookie(cookiename, index){
+	var arr = returnArray(cookiename);
+	arr.splice(index,1);
+	var new_str = arr.join(',');
+	jQuery.cookie(cookiename, new_str, { path: '/' });
+}
+
+function resetCookie(str){
+	var array_1 = returnArray(cookie_1);
+	var index = -1;
+	for(var i=0;i<array_1.length;i++){
+		if(array_1[i]==str.toString()){
+			index = i;
+			break;
+		}
+	}
+	removeCookie(cookie_1, index);
+	removeCookie(cookie_2, index);
+	removeCookie(cookie_3, index);
+}
+
+function returnArray(cookiename){
+	var empty_array = new Array();
+	var str = jQuery.cookie(cookiename);
+	var arr = (str!=null&&str!='')?str.split(','):empty_array;
+	return arr;
+}
+
+function repeatStr(times, str){
+	var new_str = '';
+	for(var i=0;i<times;i++){
+		new_str = new_str+str;
+	}
+	return new_str;
+}
+
+function clearAll(){
+	if(confirm("Are you sure you want to remove all cars in compare box ?")){
+		jQuery.cookie(cookie_1, '', { path: '/' });
+		jQuery.cookie(cookie_2, '', { path: '/' });
+		jQuery.cookie(cookie_3, '', { path: '/' });
+		var empty_str = repeatStr(4, '<li><span class="placeholder_image"></span><span class="placeholder_text">To compare cars, select from the search results.</span></li>');
+		jQuery('.empty_slots').html(empty_str);
+		jQuery('.list_crgn').html('');
+		jQuery('#counter').html(0);
+		jQuery("#togglecounter").css('display','none');
+		jQuery('#togglecounter').html('');
+
+		jQuery('a.next, a.prev').css('display','none');
+		jQuery('.slider').css('left','0px');
+		jQuery("[id^='"+target+"']").removeAttr('checked');
+		jQuery('.checkbox_img').css('background-position','0px 0px');
+		jQuery("#compare_bar").slideUp();
+		jQuery(".comparison_footer_lock").addClass('collapsed');
+	}
+}
+
+function clearAllCompare(){
+	clearAll();
+	if(jQuery.cookie(cookie_1) == '' || jQuery.cookie(cookie_1) == null){
+		window.location.reload();
+	}
+}
+
+function carSelect(){
+	var arr = returnArray(cookie_1);
+	return arr.length;
+}
+
+function addTocompare(str_1,str_2,str_3){
+	var numOfrecord = carSelect();
+
+	if(jQuery("#compare_bar").css('display')=='none'){
+		jQuery("#compare_bar").slideDown();
+		jQuery(".comparison_footer_lock").removeClass("collapsed");
+	}
+	if(numOfrecord>3){
+		jQuery('a.next').css('display','block');
+	}
+	if(numOfrecord==8){
+		jQuery('a.next').css('display','none');
+	}else{
+		if(numOfrecord < 4){
+			var empty_str = repeatStr((4-numOfrecord), '<li><span class="placeholder_image"></span><span class="placeholder_text">To compare cars, select from the search results.</span></li>');
+			jQuery('.empty_slots').html(empty_str);
+		}else if(numOfrecord == 7){
+			jQuery('.empty_slots').html('');
+		}
+		if(session=='used'){
+			var str = '<li class="vehicle" id="Compare_'+str_1+'"><a href="/used_cars/info.php?ID='+str_1+'">';
+			if(str_3 != 'http://i.i-sgcm.com/used_cars/no_img_100x75.jpg'){
+				str = str + '<span class="vehicle_thumb"><img alt="vehicle thumb" src="'+str_3+'"></span><span class="vehicle_title">'+str_2+'</span></a><span class="remove_item" onclick="RemoveSelectCar('+str_1+',\'close\');">Remove vehicle</span></li>';
+			}else{
+				str = str + '<span class="vehicle_thumb" style="width:55px;height:37px;position:relative;"><img alt="vehicle thumb" src="'+str_3+'" style="width:61px;height:43px;position:absolute;top:-1px;left:-1px;"></span><span class="vehicle_title">'+str_2+'</span></a><span class="remove_item" onclick="RemoveSelectCar('+str_1+',\'close\');">Remove vehicle</span></li>';
+			}
+		}else{
+			var str = '<li class="vehicle" id="Compare_'+str_1+'"><a href="/new_cars/newcars_overview.php?CarCode='+str_2+'">';
+			str = str + '<span class="vehicle_thumb"><img alt="vehicle thumb" src="http://i.i-sgcm.com/new_cars/cars/'+str_2+'/'+str_2+'_tn.jpg"></span><span class="vehicle_title">'+str_3+'</span></a><span class="remove_item" onclick="RemoveSelectCar('+str_1+',\'close\');">Remove vehicle</span></li>';
+		}
+		jQuery('.list_crgn').append(str);
+		setCookie(str_1,str_2,str_3);
+		jQuery('#counter').html(carSelect());
+		if(carSelect() > 0){
+			jQuery("#togglecounter").css('display','inline');
+			jQuery('#togglecounter').html('[ '+carSelect()+' ]');	
+		}
+		if(numOfrecord>3){
+			var left_value = -188*(numOfrecord-3);
+			jQuery('.slider:not(:animated)').animate({left:left_value+'px'});
+			jQuery('a.prev').css('display','block');
+			if(numOfrecord==7){
+				jQuery('a.next').css('display','none');
+			}
+		}else if(numOfrecord==3){
+			jQuery('a.next').css('display','block');
+		}
+		jQuery(this).parent().prev().css('background-position','0px -15px');
+	}
+}
+
+function RemoveSelectCar(str_1,action){
+	resetCookie(str_1);
+	var empty = '<li><span class="placeholder_image"></span><span class="placeholder_text">To compare cars, select from the search results.</span></li>';
+	var array_1 = returnArray(cookie_1);
+	var array_2 = returnArray(cookie_2);
+	var array_3 = returnArray(cookie_3);
+	var str = '';
+	for(var i=0;i<array_1.length;i++){
+		if(session=='used'){
+			str += '<li class="vehicle" id="Compare_'+array_1[i]+'"><a href="/used_cars/info.php?ID='+array_1[i]+'">';
+			if(array_3[i] != 'http://i.i-sgcm.com/used_cars/no_img_100x75.jpg'){
+				str += '<span class="vehicle_thumb"><img alt="vehicle thumb" src="'+array_3[i]+'"></span><span class="vehicle_title">'+array_2[i]+'</span></a><span class="remove_item" onclick="RemoveSelectCar('+array_1[i]+',\'close\');">Remove vehicle</span></li>';
+			}else{
+				str = str + '<span class="vehicle_thumb" style="width:55px;height:37px;position:relative;"><img alt="vehicle thumb" src="'+array_3[i]+'" style="width:61px;height:43px;position:absolute;top:-1px;left:-1px;"></span><span class="vehicle_title">'+array_2[i]+'</span></a><span class="remove_item" onclick="RemoveSelectCar('+array_1[i]+',\'close\');">Remove vehicle</span></li>';
+			}
+		}else{
+			str += '<li class="vehicle" id="Compare_'+array_1[i]+'"><a href="/new_cars/newcars_overview.php?CarCode='+array_2[i]+'">';
+			str += '<span class="vehicle_thumb"><img alt="vehicle thumb" src="http://i.i-sgcm.com/new_cars/cars/'+array_2[i]+'/'+array_2[i]+'_tn.jpg"></span><span class="vehicle_title">'+array_3[i]+'</span></a><span class="remove_item" onclick="RemoveSelectCar('+array_1[i]+',\'close\');">Remove vehicle</span></li>';
+		}
+	}
+	jQuery('.list_crgn').html(str);
+	var numOfrecord = carSelect();
+	if(numOfrecord>3 && numOfrecord<8){
+		jQuery('.empty_slots').html(empty);
+	}else if(numOfrecord<4){
+		var empty_str = repeatStr((4-numOfrecord), '<li><span class="placeholder_image"></span><span class="placeholder_text">To compare cars, select from the search results.</span></li>');
+		jQuery('.empty_slots').html(empty_str);
+	}else{
+		jQuery('.empty_slots').html('');
+	}
+	if(numOfrecord==0){
+		jQuery("#compare_bar").slideUp();
+		jQuery(".comparison_footer_lock").addClass('collapsed');
+		jQuery("#togglecounter").css('display','none');
+	}
+	jQuery('#counter').html(numOfrecord);
+	jQuery('#togglecounter').html('[ '+numOfrecord+' ]');
+
+	jQuery("input[value="+str_1+"]").removeAttr('checked');
+	var left = parseInt(jQuery('.slider').css('left'))
+	if(left <= -188){
+		jQuery('.slider:not(:animated)').animate({left:(left+188)+'px'});
+		if(left==-188){
+			jQuery('a.prev').css('display','none');
+		}else{
+			jQuery('a.prev').css('display','block');
+		}
+	}
+	if(numOfrecord>=4){
+		jQuery('a.next').css('display','block');
+	}else{
+		jQuery('a.next').css('display','none');
+	}
+	if(action == 'close'){
+		jQuery("input[value="+str_1+"]").parent().prev().css('background-position','0px 0px');
+	}
+}
+
+function checkboxActive(id,str_1,str_2,str_3){
+	if(jQuery('#'+id).is(':checked')){
+		addTocompare(str_1,str_2,str_3);
+	}else{
+		RemoveSelectCar(str_1,'');
+	}
+}

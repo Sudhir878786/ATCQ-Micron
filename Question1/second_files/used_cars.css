@@ -1,0 +1,66 @@
+input,select{margin:0}
+#side .box_header,#main .box_header{margin-top:11px}
+.blue_curvebanner_side h1,.gray_curvebanner_side h1{padding:0 0 0 10px;margin:0}
+#main{width:760px;float:left;margin:0 0 0 6px}
+#main .padding{padding:0 10px}
+#main .box_wide{border-left:1px solid #BFBFBF;border-right:1px solid #BFBFBF;border-bottom:1px solid #BFBFBF;width:738px}
+#main .content_padding{padding:8px}
+#side{float:left;width:182px}
+#side .box{border-top:none;border-left:1px solid #BFBFBF;border-right:1px solid #BFBFBF;border-bottom:1px solid #BFBFBF;width:180px}
+#side .box_content{width:170px;padding:8px;line-height:15px}
+#uts_content a.ut_advertiserlogin:link,a.ut_advertiserlogin:visited,a.ut_advertiserlogin:hover{background:url(https://i.i-sgcm.com/used_cars/useful_tools.gif) 0 -371px no-repeat}
+.searchbar_textform{border:1px solid #7F9DB9;padding:2px}
+.searchbar_textformyellow{border:1px solid #7F9DB9;padding:2px;background-color:#FFFDAA}
+a.browselinks:link,a.browselinks:visited{background:url(https://i.i-sgcm.com/all/pointer_arrow_7x10.gif) no-repeat scroll 0 2px transparent;padding:0 0 0 10px}
+.norm{list-style:none;padding:0 5px;margin:0}
+.norm li div{background:url(https://i.i-sgcm.com/all/pointer_arrow_7x10.gif) 0 7px no-repeat;padding-left:12px;line-height:25px}
+.link_gray_plain:hover{text-decoration:underline}
+.vdotline{height:1px;background:url(https://i.i-sgcm.com/all/horizontal_dot_4x1.gif) repeat-x}
+input.searchdef{border:0;width:52px;height:22px;display:block;color:#FFFFFF;cursor:pointer;font-weight:bold;text-decoration:none;background:url(https://i.i-sgcm.com/used_cars/search_blue_btn_52x44.gif) 0 0 no-repeat}
+input.searchhov{border:0;width:52px;height:22px;display:block;color:#FFFFFF;cursor:pointer;font-weight:bold;text-decoration:none;background:url(https://i.i-sgcm.com/used_cars/search_blue_btn_52x44.gif) 0 -22px no-repeat}
+a.ut_advert_login:link,a.ut_advert_login:visited,a.ut_advert_login:hover{background:url(https://i.i-sgcm.com/used_cars/advert_login_32x30.gif) 3px 0 no-repeat}
+#leftside_content{margin-top:11px;float:left;width:182px;height:auto}
+#rightside_content{margin-top:11px;float:left;margin-left:7px;width:757px;height:auto}
+.gray_banner_text a:link,.gray_banner_text a:visited,.gray_banner_text a:hover{text-decoration:none;color:#DE0807}
+.link_white_plain:hover{text-decoration:underline}
+.blue_curvebanner_side span,.blue_curvebanner_side div{line-height:28px;color:#FFFFFF;font-weight:bold;padding-left:12px;font-size:12px}
+.hotdeal_side{padding:12px 6px 2px 6px}
+.viewmore{border:1px solid #BEBEBE;line-height:28px;padding-right:8px;text-align:right}
+.defform{height:18px;border:1px solid #7F9DB9;background:#FFFFFF}
+.redsearch_buttondef{background-image:url(https://i.i-sgcm.com/used_cars/searchbutton_54x44.svg);background-position: 0 0;background-size: 54px 44px;width:54px;height:22px;border:none;color:#FFFFFF;cursor:pointer;font-weight:bold;text-decoration:none;cursor:pointer;border-radius:3px;}
+.redsearch_buttonhov{background-image:url(https://i.i-sgcm.com/used_cars/searchbutton_54x44.svg);background-position: 0 -22px;background-size: 54px 44px;width:54px;height:22px;border:none;color:#FFFFFF;cursor:pointer;font-weight:bold;text-decoration:none;cursor:pointer;border-radius:3px;}
+.viewall_button:link,.viewall_button:visited{height:22px;color:#FFFFFF;font-weight:bold;display:block;text-align:center;line-height:22px;background-image:url(https://i.i-sgcm.com/used_cars/viewall_64x44.svg); background-position: 0 0;background-size: 64px 44px;}
+a.viewall_button:hover{text-decoration:none;background-image:url(https://i.i-sgcm.com/used_cars/viewall_64x44.svg); background-position: 0 -22px;background-size: 64px 44px;}
+#usedcars_menubarbg{background:url(https://i.i-sgcm.com/used_cars/search_948x45.jpg) no-repeat;height:45px}
+#usedcars_menubarbg .usedcars_menubar{padding-left:109px}
+#usedcars_menubarbg .inputform,#usedcars_menubarbg .sselectform{float:left;padding:13px 8px 0 0}
+#usedcars_menubarbg .reseticon,#usedcars_menubarbg .searchbutton,#usedcars_menubarbg .viewallbutton,#usedcars_menubarbg .advancedsearch{float:left}
+#usedcars_menubarbg .reseticon{padding:4px 6px 0 9px}
+#usedcars_menubarbg .searchbutton,#usedcars_menubarbg .viewallbutton{padding-right:8px}
+input.viewallbtn{width:64px;height:22px;display:block;border:none;cursor:pointer;background:url(https://i.i-sgcm.com/used_cars/viewall_btn_64x44.gif) 0 0 no-repeat}
+input.viewallbtn:hover{background:url(https://i.i-sgcm.com/used_cars/viewall_btn_64x44.gif) 0 -22px no-repeat}
+#usedcars_menubarbg .advancedsearch{width:50px;line-height:11px;text-align:center}
+#usedcars_menubarbg .advancedsearch a{color:#FFFFFF}
+#usedcars_footer{width:960px;margin:0 auto}
+.usedcar_greytable{background-color:#777777;color:#FFFFFF}
+#expiredadssearch{float:left;display:inline;color:#FFFFFF;padding-top:16px;width:241px}
+#expiredadssearch label.first{margin-left:5px}
+#expiredadssearch label.second{margin-left:5px}
+#expiredadssearch input{height:13px;padding:0}
+#expiredadssearch label{line-height:13px}
+#expiredadssearch label,#expiredadssearch input{vertical-align:top}
+.red_curvebanner{width:100%;height:28px;background:url(https://i.i-sgcm.com/used_cars/red_curvebanner_bg_947x28.jpg) no-repeat}
+.red_curvebanner_side{width:100%;height:28px;background:url(https://i.i-sgcm.com/used_cars/red_curvebanner_side_3x28.jpg) right top no-repeat}
+#analysis_content{float:left;width:302px;height:32px}
+#analysis_content .tab{float:left;width:auto;text-align:center;display:inline-block}
+#analysis_content #splittereffect{float:left;position:relative;top:8px}
+#analysis_box{width:300px;background-color:#FAFAFA}
+#analysis_box #summarytab .fontgrey{color:#787878}
+#analysis_content div.tab a:link,#analysis_content div.tab a:visited{height:24px;font-weight:bold;cursor:pointer;display:inline-block;font-weight:bold;text-decoration:none;color:#6C6C6C}
+#analysis_content a:link span,#analysis_content a:visited span{height:23px;display:inline-block;padding:0 10px;width:127px}
+#analysis_content div.tab a:hover{color:#FFFFFF;background-color:#005E9E;text-decoration:none}
+#analysis_content div.tab a.tabselected{height:24px;display:inline-block;color:#FFFFFF;font-weight:bold;text-decoration:none;background-color:#005E9E}
+#analysis_content div.tab a.tabselected span,#analysis_content div.tab a:hover span{height:24px;display:inline-block;border:1px solid #005E9E}
+#analysis_content div a .selecttab{line-height:24px;text-align:center;border:1px solid #EBEBEB;border-bottom:none}
+.blueBtn{background-color:#0090FF;padding:6px 8px;border-radius:5px;width:50%;margin:3px auto;font-size:15px;}
+.blueBtn:hover{background-color:#00589C;}

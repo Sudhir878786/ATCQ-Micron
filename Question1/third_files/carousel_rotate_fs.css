@@ -1,0 +1,97 @@
+body{
+	font-family:Tahoma, Arial, Helvetica, sans-serif;
+	font-size:11px;
+	margin:0;
+	padding:0;
+}
+#story{
+	width:182px;
+	height:171px;
+}
+#story-contentblank{
+	width:182px;
+	height:171px;
+	position:relative;
+}
+#story .story-content{
+	width:182px;
+	height:171px;
+	position:absolute;
+	display:none;
+}
+#story .show{
+	display:block;
+}
+
+#story-nav{
+	width:294px;
+	height:1px;
+	position:relative;
+}
+
+#story-nav-right-col{
+	width: 54px;
+	height:16px;
+	padding-left:60px;
+	margin:0;
+	position:absolute;
+	top:-19px;
+}
+#story-nav-right-col ul{
+	width:54px;
+	height:16px;
+	float:left;
+	padding:0;
+	margin:0;
+}
+#story-nav-right-col ul li{
+	width:18px;
+	height:16px;
+	padding:0;
+	margin:0;
+	float:left;
+	display:block;
+}
+#story-nav-right-col ul li a:link, #story-nav-right-col ul li a:visited{
+	width:16px;
+	height:16px;
+	display:block;
+	float:left;
+}
+#story-nav-right-col ul li .nav-prev{
+	background:url(https://i.i-sgcm.com/carousel/carousel_spirits.png) 0 -88px no-repeat;
+}
+#story-nav-right-col ul li .nav-prev:hover{
+	background:url(https://i.i-sgcm.com/carousel/carousel_spirits.png) 0 -104px no-repeat;
+}
+#story-nav-right-col ul li .nav-pause{
+	background:url(https://i.i-sgcm.com/carousel/carousel_spirits.png) 0 -24px no-repeat;
+}
+#story-nav-right-col ul li .nav-pause:hover{
+	background:url(https://i.i-sgcm.com/carousel/carousel_spirits.png) 0 -40px no-repeat;
+}
+#story-nav-right-col ul li .nav-next{
+	background:url(https://i.i-sgcm.com/carousel/carousel_spirits.png) 0 -56px no-repeat;
+}
+#story-nav-right-col ul li .nav-next:hover{
+	background:url(https://i.i-sgcm.com/carousel/carousel_spirits.png) 0 -72px no-repeat;
+}
+
+#story .border_frame{
+	border:1px solid #BFBFBF;
+	border-top:none;
+	width:180px;
+	height:141px;
+	position:absolute;
+	top:28px;
+}
+
+#story .rotate_btn{
+	background-color:#515151;
+	height:20px;
+	width:180px;
+	position:absolute;
+	bottom:2px;
+	left:1px;
+	z-index:10;	
+}

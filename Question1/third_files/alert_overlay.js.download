@@ -1,0 +1,100 @@
+window.overlay_alertPopups = {
+	class_val:'',
+	box:false,
+
+	init : function(className,iframeWidth,iframeHeight,bckurl){
+		this.class_val = className;
+		var frame_width = iframeWidth;
+		var frame_height = iframeHeight;
+		
+		if(jQuery('#alert_frame').length){
+			jQuery('#alert_frame').remove();
+			jQuery('#popupClosed').remove();
+		}
+		
+		var myLink = jQuery(this.class_val).attr('href');
+		
+		if(typeof(myLink)=='undefined'){
+			if(typeof(bckurl)!='undefined'){
+				myLink = bckurl;
+			}else{
+				window.top.location.href = "https://www.sgcarmart.com/new_cars/newcars_promotionslist.php?DL=all&STT=1"; 
+			}
+		}
+		
+		var popupInfo = '<div id="alert_frame"><div id="contentPopup" style="width:auto; z-index:9998; position:absolute;"><iframe id="popupIframe" src="'+myLink+'" width="'+frame_width+'" frameborder="0" style="background:transparent;overflow:hidden;"></iframe></div></div>';
+
+		jQuery(document.body).append(popupInfo);
+		browserWidth_Ajd();
+		addPopup_closeBtn();
+		box = true;
+		binding();
+		
+		function browserWidth_Ajd(){
+			var widthBrow = ((jQuery(window).innerWidth()-frame_width)/jQuery(window).innerWidth())*100;
+			jQuery('#contentPopup').css('left',widthBrow/2+'%');
+		}
+		
+		function addPopup_closeBtn(){
+			jQuery('#popupIframe').load(function(){
+				var closeBtn = '<a href="#" id="popupClosed"><img src="https://i.i-sgcm.com/used_cars/close_32x32.png" width="18" height="18"></a>';
+				jQuery('#popupClosed').remove();
+				jQuery(closeBtn).fadeIn().insertBefore('#popupIframe');
+			});			
+		}
+		function binding(){
+			if(box){
+				jQuery('#popupClosed').click(function(){
+					jQuery('#alert_frame').remove();
+					jQuery('#popupClosed').remove();
+				});
+				jQuery('#alert_frame').click(function(){
+					jQuery('#alert_frame').remove();
+					jQuery('#popupClosed').remove();
+				});
+			}
+		}
+	},
+	browserHeight_Adj : function(){
+		var heightBrow = ((jQuery(window.parent).height()-jQuery('html').height())/jQuery(window.parent).height())*100;
+		parent.jQuery('#contentPopup').css('top',heightBrow/2+'%');
+	},
+	reloadpage : function(){
+		window.parent.jQuery('#alert_frame').attr({'onclick':'window.parent.location.reload();'});
+		window.parent.jQuery('#popupClosed').click(function(){
+			jQuery('#alert_frame').remove();
+			window.parent.location.reload();
+		});
+	},
+	resizePage : function(){
+		this.browserHeight_Adj();
+		var height = jQuery('html').height();
+		var window_height = jQuery(window.parent).height();
+		
+		if(window_height >= height){
+			parent.jQuery('#popupIframe').height(height+'px');
+			jQuery('div.td_height').css('overflow-y','none');
+		}
+		else{
+			jQuery('div.td_height').css('height','80px');
+			jQuery('div.td_height').css('overflow-y','scroll');
+			parent.jQuery('#popupIframe').height(jQuery('html').height()+'px');
+		}
+		
+		jQuery(window.parent).resize(function(){
+			var resize_winHeight = jQuery(window.parent).height();
+			var resize_frameHeight = jQuery('html').height();
+			
+			if(resize_winHeight >= resize_frameHeight){
+				jQuery('div.td_height').css('height','');
+				jQuery('#popupIframe').height(jQuery('html').height()+'px');
+				jQuery('div.td_height').css('overflow-y','hidden');
+			}
+			else{
+				jQuery('div.td_height').css('height','80px');
+				jQuery('div.td_height').css('overflow-y','scroll');
+				jQuery('#popupIframe').height(jQuery('html').height()+'px');
+			}
+		});
+	}
+}
